@@ -1,0 +1,426 @@
+/* paintbox - raw CSS, no framework.
+ *
+ * Structure:
+ *   1. design tokens (custom properties)
+ *   2. small utility layer (only the classes the templates use)
+ *   3. component classes (chips, generate button, idea card, decor)
+ */
+
+/* 1. design tokens ------------------------------------------------------ */
+
+:root {
+  --pink: #f8c8dc;
+  --pink-soft: #fadce8;
+  --pink-mist: #fbeef5;
+  --orange: #ffd8b1;
+  --lilac: #e3d0f9;
+  --bg: #fff9f4;
+  --card: #fffdfb;
+  --ink: #4a403e;
+  --ink-soft: #8d7d77;
+
+  --font-body: ui-rounded, "SF Pro Rounded", "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --font-phrase: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --radius-pill: 999px;
+  --radius-card: 1.75rem;
+
+  --shadow-soft: 0 10px 30px rgba(214, 138, 173, 0.18);
+  --shadow-card: 0 16px 40px rgba(214, 138, 173, 0.22);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill);
+}
+
+/* 2. utilities ----------------------------------------------------------- */
+
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+/* 3. components ---------------------------------------------------------- */
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 5rem;
+}
+
+.page {
+  width: 100%;
+}
+
+/* wordmark */
+
+.wordmark {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+}
+
+.wordmark::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: 0.18em;
+  border-radius: 52% 60% 55% 45%;
+  background: var(--pink);
+}
+
+.tagline {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* category chips */
+
+.chip {
+  border: 0;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: var(--pink-mist);
+  transition:
+    background 150ms ease,
+    transform 150ms var(--ease-spring),
+    box-shadow 150ms ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  background: var(--pink-soft);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--pink);
+  box-shadow: var(--shadow-soft);
+  animation: chip-pop 240ms var(--ease-spring);
+}
+
+/* generate button */
+
+.generate-button {
+  border: 0;
+  margin-top: 0.5rem;
+  padding: 1.05rem 3.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 180ms var(--ease-spring),
+    box-shadow 180ms ease;
+}
+
+.generate-button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: var(--shadow-card);
+}
+
+.generate-button:active {
+  transform: scale(0.93);
+  box-shadow: var(--shadow-soft);
+}
+
+/* idea card */
+
+.idea-card {
+  position: relative;
+  width: 100%;
+  padding: 2.5rem 2rem 3.1rem;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  animation: idea-enter 380ms var(--ease-spring) both;
+}
+
+.idea-phrase {
+  margin: 0;
+  font-family: var(--font-phrase);
+  font-size: 1.5rem;
+  line-height: 1.45;
+}
+
+/* copy button */
+
+.copy-button {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: grid;
+  border: 0;
+  padding: 0.35rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--pink-soft);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.copy-button > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-spring);
+}
+
+.copied-label {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.copy-button.copied .copy-label {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.copy-button.copied .copied-label {
+  opacity: 1;
+  transform: none;
+  animation: copied-pop 300ms var(--ease-spring);
+}
+
+.hint {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ambient paint decor */
+
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-decor svg {
+  position: absolute;
+}
+
+.blob-pink {
+  top: -12%;
+  left: -18%;
+  width: 34rem;
+  color: var(--pink-soft);
+  animation: drift-a 42s ease-in-out infinite alternate;
+}
+
+.blob-lilac {
+  bottom: -18%;
+  right: -14%;
+  width: 30rem;
+  color: var(--lilac);
+  opacity: 0.5;
+  animation: drift-b 55s ease-in-out infinite alternate;
+}
+
+.blob-orange {
+  top: 28%;
+  right: -18%;
+  width: 22rem;
+  color: var(--orange);
+  opacity: 0.45;
+  animation: drift-c 34s ease-in-out infinite alternate;
+}
+
+.brush-stroke {
+  bottom: 9%;
+  left: -4%;
+  width: 18rem;
+  color: var(--pink);
+  opacity: 0.28;
+  animation: drift-b 48s ease-in-out infinite alternate;
+}
+
+.splat {
+  top: 13%;
+  right: 12%;
+  width: 7rem;
+  color: var(--pink);
+  opacity: 0.25;
+  animation: drift-c 60s ease-in-out infinite alternate;
+}
+
+/* flash (kept minimal; only shows on connection errors) */
+
+.toast {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 20rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  font-size: 0.875rem;
+}
+
+/* motion */
+
+@keyframes idea-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes idea-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chip-pop {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes copied-pop {
+  0% {
+    transform: scale(0.8);
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(30px, -20px) rotate(6deg);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-24px, 18px) rotate(-5deg);
+  }
+}
+
+@keyframes drift-c {
+  to {
+    transform: translate(16px, 24px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-decor svg {
+    animation: none;
+  }
+
+  .idea-card {
+    animation: idea-fade 250ms ease both;
+  }
+
+  .chip[aria-pressed="true"],
+  .copy-button.copied .copied-label {
+    animation: none;
+  }
+
+  .chip,
+  .generate-button,
+  .copy-button > span {
+    transition: opacity 180ms ease;
+  }
+
+  .chip:hover,
+  .generate-button:hover,
+  .generate-button:active {
+    transform: none;
+  }
+}
